@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Minakshi Thakur | 22,000 Times I Love You</title>
+  <meta name="description" content="A romantic birthday surprise for Minakshi Thakur (Babieeeeee) — 22,000 glowing I Love You particles across 120 languages assembling into a blooming 3D rose." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient starlight / floating hearts background layer -->
+  <div id="floating-hearts-layer" class="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Minimal Romantic Navigation -->
+  <header class="site-nav" id="site-nav">
+    <a href="#rose-stage" class="nav-brand">
+      <span class="nav-rose-dot" aria-hidden="true"></span>
+      <span>For Babieeeeee</span>
+    </a>
+    <nav class="nav-links" aria-label="Birthday Sections">
+      <a href="#rose-stage">The Rose</a>
+      <a href="#letter">Love Letter</a>
+      <a href="#gallery">Memories</a>
+      <a href="#heart">My Heart</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =======================================================
+         HERO & 22,000-PARTICLE 3D ROSE SURPRISE STAGE
+         ======================================================= -->
+    <section id="rose-stage" class="rose-stage" aria-label="Birthday Rose Surprise">
+      <canvas id="rose-canvas" class="rose-canvas"></canvas>
+
+      <!-- Soft crimson atmospheric radial glow -->
+      <div class="stage-glow" id="stage-glow" aria-hidden="true"></div>
+
+      <!-- Initial Screen (Before Button Click) -->
+      <div class="hero-intro" id="hero-intro">
+        <p class="eyebrow">A Birthday Universe Crafted For</p>
+        <h1 class="hero-name">Minakshi Thakur</h1>
+        <p class="hero-nickname">My Beloved <span>Babieeeeee</span></p>
+        <p class="hero-sub">
+          Waiting inside this quiet rosebud are <strong>22,000 whispers of love</strong> across <strong>120 languages</strong>, ready to bloom only for you.
+        </p>
+
+        <button id="open-surprise-btn" class="surprise-btn" type="button">
+          <span class="surprise-btn-glow" aria-hidden="true"></span>
+          <span class="surprise-btn-text">Open Your Surprise</span>
+          <svg class="surprise-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.66C.96 9.18 2.68 5 6.5 5c2.04 0 3.74 1.07 4.5 2.45C11.76 6.07 13.46 5 15.5 5 19.32 5 21.04 9.18 19.33 12.34 17 16.65 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/>
+          </svg>
+        </button>
+
+        <a href="#letter" class="scroll-hint-link">Or scroll below for your letter &amp; memories ↓</a>
+      </div>
+
+      <!-- Live Stage HUD (Visible during Stages A, B, C) -->
+      <div class="stage-hud" id="stage-hud" aria-live="polite" hidden>
+        <div class="hud-pill">
+          <span class="hud-pulse" aria-hidden="true"></span>
+          <span id="hud-stage-label">Gathering 22,000 love whispers across 120 languages...</span>
+        </div>
+        <div class="hud-lang-ticker" id="hud-lang-ticker">
+          <span class="ticker-lang" id="ticker-lang">English</span>
+          <span class="ticker-sep">•</span>
+          <span class="ticker-text" id="ticker-text">I LOVE YOU</span>
+        </div>
+        <div class="stage-progress-track" aria-hidden="true">
+          <div class="stage-progress-fill" id="stage-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Stage D: Final Reveal Overlay -->
+      <div class="final-reveal" id="final-reveal" hidden>
+        <div class="reveal-card">
+          <p class="reveal-badge">22,000 TIMES I LOVE YOU</p>
+          <h2 class="reveal-title">Happy Birthday, My Babieeeeee!</h2>
+          <p class="reveal-subtitle">Every language in this world says the same thing — I LOVE YOU.</p>
+
+          <div class="reveal-actions">
+            <button id="replay-btn" class="btn-romantic-primary" type="button">
+              Replay Animation
+            </button>
+            <button id="languages-modal-btn" class="btn-romantic-ghost" type="button">
+              View All 120 Languages
+            </button>
+            <a href="#letter" class="btn-romantic-ghost">
+              Read Your Letter ↓
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Controls (Visible once rose blooms) -->
+      <div class="rose-controls" id="rose-controls" hidden>
+        <div class="mode-toggle-group" role="group" aria-label="Rose drag mode">
+          <button id="mode-rotate-btn" class="mode-pill-btn is-active" type="button">Rotate</button>
+          <button id="mode-move-btn" class="mode-pill-btn" type="button">Move</button>
+        </div>
+        <div class="zoom-group">
+          <button id="zoom-in-btn" class="icon-ctrl-btn" type="button" aria-label="Zoom in to read languages">+</button>
+          <button id="zoom-out-btn" class="icon-ctrl-btn" type="button" aria-label="Zoom out">−</button>
+          <button id="reset-view-btn" class="icon-ctrl-btn" type="button" aria-label="Reset rose view" title="Reset view">⟲</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 1: BIRTHDAY LOVE LETTER
+         ======================================================= -->
+    <section id="letter" class="section section-letter">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Written From My Soul</span>
+          <h2 class="section-title">A Birthday Letter for Minakshi</h2>
+          <p class="section-lead">Tap the crimson wax seal to unseal my words for you, Babieeeeee.</p>
+        </div>
+
+        <div class="letter-envelope" id="letter-envelope">
+          <div class="envelope-sealed-cover" id="envelope-cover">
+            <div class="seal-emblem-wrap">
+              <button id="unseal-letter-btn" class="wax-seal-btn" type="button" aria-label="Open birthday letter">
+                <span class="wax-seal-ring"></span>
+                <span class="wax-seal-heart">♥</span>
+              </button>
+            </div>
+            <p class="seal-caption">Sealed with 22,000 promises for <strong>Minakshi Thakur</strong></p>
+            <button id="unseal-text-btn" class="btn-romantic-ghost" type="button">Unseal Letter</button>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" aria-hidden="true">
+            <div class="letter-ornament" aria-hidden="true">❦</div>
+            <p class="letter-date">On Your Special Day</p>
+            <h3 class="letter-salutation">My Dearest Minakshi (My Babieeeeee),</h3>
+            <div class="letter-body">
+              <p>
+                Happy Birthday to the girl who turned ordinary days into my favorite memories and quiet moments into magic. Watching you smile is still the most breathtaking sight in my entire world.
+              </p>
+              <p>
+                Today, I wanted to give you something that never wilts — a rose sculpted out of <strong>22,000 "I Love You"s</strong> across <strong>120 languages</strong>. Because one language was never enough to hold how much I adore your warmth, your laughter, your kindness, and the way you make my heart feel completely at home.
+              </p>
+              <p>
+                May this new year of your life wrap you in endless joy, gentle mornings, fearless dreams, and every bit of love you so effortlessly give to everyone around you. No matter how many birthdays pass, my favorite place will always be right beside you.
+              </p>
+            </div>
+            <p class="letter-signoff">
+              Forever &amp; endlessly yours,<br />
+              <span>Always Loving You ♥</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: ROMANTIC PHOTO GALLERY / MEMORIES
+         ======================================================= -->
+    <section id="gallery" class="section section-gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Captured Forever</span>
+          <h2 class="section-title">Our Crimson Keepsake Gallery</h2>
+          <p class="section-lead">
+            Six timeless moments dedicated to you — click any frame to admire it up close, or add your favorite photos of us.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated cleanly with 6 curated keepsake frames + client-side photo replacement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: INTERACTIVE HEART SECTION
+         ======================================================= -->
+    <section id="heart" class="section section-heart">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Every Beat Whispers Your Name</span>
+          <h2 class="section-title">Touch My Heart, Babieeeeee</h2>
+          <p class="section-lead">Tap the beating crimson heart to release multilingual love whispers and see why you mean everything to me.</p>
+        </div>
+
+        <div class="heart-stage">
+          <div class="heart-burst-container" id="heart-burst-container" aria-hidden="true"></div>
+
+          <button id="interactive-heart-btn" class="interactive-heart-btn" type="button" aria-label="Send a love heartbeat to Minakshi">
+            <span class="heart-aura"></span>
+            <svg class="heart-svg" viewBox="0 0 120 110" aria-hidden="true">
+              <defs>
+                <radialGradient id="crimsonHeartGrad" cx="45%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#fda4af" />
+                  <stop offset="35%" stop-color="#e11d48" />
+                  <stop offset="80%" stop-color="#9f1239" />
+                  <stop offset="100%" stop-color="#4c0519" />
+                </radialGradient>
+              </defs>
+              <path d="M60 100 C60 100 10 68 10 34 C10 16 24 6 39 6 C50 6 57 12 60 20 C63 12 70 6 81 6 C96 6 110 16 110 34 C110 68 60 100 60 100 Z" fill="url(#crimsonHeartGrad)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="2" />
+            </svg>
+            <span class="heart-btn-label">Tap Me</span>
+          </button>
+
+          <div class="heart-readout">
+            <div class="heart-counter">
+              <span class="counter-value" id="heart-count">22,000</span>
+              <span class="counter-label">Heartbeats for Minakshi</span>
+            </div>
+            <p class="heart-whisper-quote" id="heart-whisper-quote">
+              "In every lifetime, my heart would still search the crowd and choose you, Babieeeeee."
+            </p>
+            <p class="heart-lang-badge" id="heart-lang-badge">English — I LOVE YOU</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with 22,000 "I Love You"s in 120 languages for <strong>Minakshi Thakur (Babieeeeee)</strong> ♥</p>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="modal-backdrop" id="gallery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+    <div class="modal-panel gallery-modal-panel">
+      <button class="modal-close" id="gallery-modal-close" type="button" aria-label="Close memory preview">×</button>
+      <div class="modal-art-wrap" id="gallery-modal-media"></div>
+      <div class="modal-caption-wrap">
+        <span class="modal-tag" id="gallery-modal-tag"></span>
+        <h3 id="gallery-modal-title"></h3>
+        <p id="gallery-modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 120 Languages Explorer Modal -->
+  <div class="modal-backdrop" id="languages-modal" hidden role="dialog" aria-modal="true" aria-labelledby="languages-modal-title">
+    <div class="modal-panel languages-modal-panel">
+      <div class="languages-modal-header">
+        <div>
+          <span class="section-kicker">All 120 Languages In Your Rose</span>
+          <h3 id="languages-modal-title">22,000 Whispers Across The World</h3>
+        </div>
+        <button class="modal-close" id="languages-modal-close" type="button" aria-label="Close languages explorer">×</button>
+      </div>
+      <input type="search" id="languages-search" class="languages-search" placeholder="Search a language (e.g. Hindi, Japanese, French, Maithili)..." aria-label="Search languages" />
+      <div class="languages-grid" id="languages-grid"></div>
+    </div>
+  </div>
+
+  <!-- Vendor & Application Scripts (classic scripts for both http:// and file:// compatibility) -->
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="js/languages.js" defer></script>
+  <script src="js/roseGeometry.js" defer></script>
+  <script src="js/roseEngine.js" defer></script>
+  <script src="js/canvasFallback.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
