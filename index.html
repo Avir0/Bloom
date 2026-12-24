@@ -18,13 +18,13 @@
   <header class="site-nav" id="site-nav">
     <a href="#rose-stage" class="nav-brand">
       <span class="nav-rose-dot" aria-hidden="true"></span>
-      <span>For Babieeeeee</span>
+      <span>Happy Birthday, Minakshi</span>
     </a>
     <nav class="nav-links" aria-label="Birthday Sections">
       <a href="#rose-stage">The Rose</a>
-      <a href="#letter">Love Letter</a>
-      <a href="#gallery">Memories</a>
-      <a href="#heart">My Heart</a>
+      <a href="#her-gallery">Her Gallery</a>
+      <a href="#her-videos">Videos</a>
+      <button type="button" id="nav-memories-btn" class="nav-memories-btn">Memories with Love</button>
     </nav>
   </header>
 
@@ -44,7 +44,8 @@
         <h1 class="hero-name">Minakshi Thakur</h1>
         <p class="hero-nickname">My Beloved <span>Babieeeeee</span></p>
         <p class="hero-sub">
-          Waiting inside this quiet rosebud are <strong>22,000 whispers of love</strong> across <strong>120 languages</strong>, ready to bloom only for you.
+          Playful, honest, and endlessly bright —<br />
+          <strong>22,000 whispers</strong> wait to bloom for you tonight.
         </p>
 
         <button id="open-surprise-btn" class="surprise-btn" type="button">
@@ -55,7 +56,7 @@
           </svg>
         </button>
 
-        <a href="#letter" class="scroll-hint-link">Or scroll below for your letter &amp; memories ↓</a>
+        <a href="#her-gallery" class="scroll-hint-link">Or scroll below for her birthday gallery ↓</a>
       </div>
 
       <!-- Live Stage HUD (Visible during Stages A, B, C) -->
@@ -88,8 +89,8 @@
             <button id="languages-modal-btn" class="btn-romantic-ghost" type="button">
               View All 120 Languages
             </button>
-            <a href="#letter" class="btn-romantic-ghost">
-              Read Your Letter ↓
+            <a href="#her-gallery" class="btn-romantic-ghost">
+              Explore Her Gallery ↓
             </a>
           </div>
         </div>
@@ -110,14 +111,138 @@
     </section>
 
     <!-- =======================================================
+         HER BIRTHDAY GALLERY (FAMILY-SAFE PERSONAL SHOWCASE)
+         ======================================================= -->
+    <section id="her-gallery" class="section section-personal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Celebrating Minakshi Thakur</span>
+          <h2 class="section-title">A Star Who Lights Every Room</h2>
+          <p class="section-lead">
+            Graceful, bright, honest, and endlessly kind —<br />
+            every smile here is a reason to be proud.
+          </p>
+        </div>
+
+        <!-- Group 1: Grace & Quiet Moments -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Simplicity &amp; Elegance</span>
+            <h3 class="gallery-group-title">Grace &amp; Quiet Moments</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              A quiet page, a timeless drape,<br />
+              Natural grace in every frame.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-3" id="personal-grace-grid"></div>
+        </div>
+
+        <!-- Group 2: Sunshine & Open Skies -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Nature &amp; Smiles</span>
+            <h3 class="gallery-group-title">Sunshine &amp; Open Skies</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Among green trees and mountain air,<br />
+              Happiness follows her everywhere.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-mem" id="personal-nature-grid"></div>
+        </div>
+
+        <!-- Group 3: Lights, Laughter & Bright Days -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Golden Moments</span>
+            <h3 class="gallery-group-title">Lights, Laughter &amp; Bright Days</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Glowing lanterns and joy untold,<br />
+              A heart so warm, a spirit bold.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-3" id="personal-lights-grid"></div>
+        </div>
+
+        <!-- Group 4: Family, Home & City Nights -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Roots &amp; Joy</span>
+            <h3 class="gallery-group-title">Family, Home &amp; City Nights</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Surrounded by warmth under starry skies,<br />
+              Family love shining right in her eyes.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-3" id="personal-family-grid"></div>
+        </div>
+
+        <!-- Group 5: Candid Moments -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Unfiltered</span>
+            <h3 class="gallery-group-title">Just Being Herself</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Playful, real, and wonderfully free —<br />
+              the brightest kind of energy.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-2" id="personal-candid-grid"></div>
+        </div>
+
+        <!-- Group 6: Portrait Video Reels -->
+        <div class="gallery-group" id="her-videos">
+          <div class="gallery-group-header">
+            <span class="group-kicker">In Motion</span>
+            <h3 class="gallery-group-title">Her Joyful Moments</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Moments alive with laughter and light,<br />
+              May every year ahead stay just as bright.
+            </p>
+          </div>
+          <div class="personal-videos-grid" id="her-videos-grid"></div>
+          <div class="personal-videos-grid-landscape" id="her-videos-landscape-grid"></div>
+        </div>
+
+        <!-- Warm Birthday Wish Banner (Family-Friendly) -->
+        <div class="family-wish-card">
+          <p class="family-wish-kicker">Birthday Blessing</p>
+          <p class="family-wish-poem">
+            “Shine like a star, glow like the moon,<br />
+            Stay proud, stay happy, and keep blooming soon.”
+          </p>
+          <p class="family-wish-name">Happy Birthday, Minakshi Thakur</p>
+        </div>
+
+        <!-- Subtle Trigger for Private Couple Section -->
+        <div class="memories-gate" id="memories-gate">
+          <button type="button" id="open-memories-btn" class="memories-love-btn" aria-expanded="false" aria-controls="memories-with-love">
+            <span aria-hidden="true">♥</span>
+            <span>Memories with Love</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PRIVATE SECTION: REVEALED ONLY WHEN "MEMORIES WITH LOVE" IS CLICKED
+         ======================================================= -->
+    <div id="memories-with-love" class="memories-with-love" hidden>
+      <div class="private-toolbar">
+        <div class="container private-toolbar-inner">
+          <span class="private-toolbar-label">♥ Memories with Love</span>
+          <button type="button" id="close-memories-btn" class="btn-romantic-ghost">Hide Memories</button>
+        </div>
+      </div>
+
+    <!-- =======================================================
          SECTION 1: BIRTHDAY LOVE LETTER
          ======================================================= -->
     <section id="letter" class="section section-letter">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Written From My Soul</span>
-          <h2 class="section-title">A Birthday Letter for Minakshi</h2>
-          <p class="section-lead">Tap the crimson wax seal to unseal my words for you, Babieeeeee.</p>
+          <span class="section-kicker">For My Babieeeeee</span>
+          <h2 class="section-title">Two Lines From My Heart</h2>
+          <p class="section-lead">Tap the seal to open your birthday poem.</p>
         </div>
 
         <div class="letter-envelope" id="letter-envelope">
@@ -128,28 +253,33 @@
                 <span class="wax-seal-heart">♥</span>
               </button>
             </div>
-            <p class="seal-caption">Sealed with 22,000 promises for <strong>Minakshi Thakur</strong></p>
-            <button id="unseal-text-btn" class="btn-romantic-ghost" type="button">Unseal Letter</button>
+            <p class="seal-caption">Sealed for <strong>Minakshi Thakur</strong></p>
+            <button id="unseal-text-btn" class="btn-romantic-ghost" type="button">Open Letter</button>
           </div>
 
           <article class="letter-paper" id="letter-paper" aria-hidden="true">
             <div class="letter-ornament" aria-hidden="true">❦</div>
-            <p class="letter-date">On Your Special Day</p>
-            <h3 class="letter-salutation">My Dearest Minakshi (My Babieeeeee),</h3>
-            <div class="letter-body">
+            <p class="letter-date">Happy Birthday</p>
+            <h3 class="letter-salutation">My Babieeeeee,</h3>
+            <div class="letter-body letter-poetry">
               <p>
-                Happy Birthday to the girl who turned ordinary days into my favorite memories and quiet moments into magic. Watching you smile is still the most breathtaking sight in my entire world.
+                Cute, lively, honest, and endlessly fun,<br />
+                You brighten my world like a morning sun.
               </p>
               <p>
-                Today, I wanted to give you something that never wilts — a rose sculpted out of <strong>22,000 "I Love You"s</strong> across <strong>120 languages</strong>. Because one language was never enough to hold how much I adore your warmth, your laughter, your kindness, and the way you make my heart feel completely at home.
+                You speak your heart with fearless grace,<br />
+                Bringing instant laughter to every place.
               </p>
               <p>
-                May this new year of your life wrap you in endless joy, gentle mornings, fearless dreams, and every bit of love you so effortlessly give to everyone around you. No matter how many birthdays pass, my favorite place will always be right beside you.
+                May you stay this happy, bold, and free,<br />
+                Smiling through life endlessly.
+              </p>
+              <p>
+                For me, you are the star in my life.
               </p>
             </div>
             <p class="letter-signoff">
-              Forever &amp; endlessly yours,<br />
-              <span>Always Loving You ♥</span>
+              Always yours ♥
             </p>
           </article>
         </div>
@@ -157,33 +287,151 @@
     </section>
 
     <!-- =======================================================
-         SECTION 2: ROMANTIC PHOTO GALLERY / MEMORIES
+         SECTION 2: ROMANTIC PHOTO GALLERY (SEPARATED BY GROUP)
          ======================================================= -->
     <section id="gallery" class="section section-gallery">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Captured Forever</span>
-          <h2 class="section-title">Our Crimson Keepsake Gallery</h2>
+          <span class="section-kicker">Our Story</span>
+          <h2 class="section-title">Moments With You</h2>
           <p class="section-lead">
-            Six timeless moments dedicated to you — click any frame to admire it up close, or add your favorite photos of us.
+            Honest laughter, playful chaos, and timeless beauty —<br />
+            every single frame feels alive because of you.
           </p>
         </div>
 
-        <div class="gallery-grid" id="gallery-grid">
-          <!-- Populated cleanly with 6 curated keepsake frames + client-side photo replacement -->
+        <!-- Group 1: Meets (first meet, 2nd meet, 3rd day meet) -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">First Meet • 2nd Meet • 3rd Day</span>
+            <h3 class="gallery-group-title">Our Meets</h3>
+            <p class="gallery-group-sub">Three meetings that stole my heart completely.</p>
+          </div>
+          <div class="gallery-grid gallery-grid-3" id="meets-grid"></div>
+        </div>
+
+        <!-- Group 2: Memories (memories, memories 1) -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Memories</span>
+            <h3 class="gallery-group-title">Favorite Memories</h3>
+            <p class="gallery-group-sub">Pure warmth, endless fun, effortlessly us.</p>
+          </div>
+          <div class="gallery-grid gallery-grid-2" id="memories-grid"></div>
+        </div>
+
+        <!-- Group 3: Mem (mem3 - mem7) -->
+        <div class="gallery-group">
+          <div class="gallery-group-header">
+            <span class="group-kicker">Little Moments</span>
+            <h3 class="gallery-group-title">Sweet Little Memories</h3>
+            <p class="gallery-group-sub gallery-group-poem">
+              Playful laughs, honest sparks, and endless grace,<br />
+              Every little frame holds my favorite place.
+            </p>
+          </div>
+          <div class="gallery-grid gallery-grid-mem" id="mem-grid"></div>
+        </div>
+
+        <!-- Featured Moonlit Interlude -->
+        <div class="moonlit-feature" id="moonlit-feature">
+          <div class="moonlit-media" id="moonlit-media" role="button" tabindex="0" aria-label="View Moonlit Dream frame">
+            <img src="Image/beautiful%20picture.webp" alt="A delicate flower held toward you under a glowing moonlit arch" loading="lazy" />
+            <span class="memory-tag">Under The Moon</span>
+          </div>
+          <div class="moonlit-copy">
+            <p class="moonlit-quotes">
+              Shine like a star.<br />
+              Glow like the moon.<br />
+              Stay just the way you are —<br />
+              don’t change yourself for anyone.
+            </p>
+            <button type="button" class="btn-romantic-ghost" id="moonlit-view-btn">View Frame →</button>
+          </div>
+        </div>
+
+        <!-- Her Favorite Stars Mini-Showcase -->
+        <div class="favorites-subsection">
+          <div class="favorites-header">
+            <span class="section-kicker">The Ones You Adore</span>
+            <h3 class="favorites-title">Your Favorites</h3>
+          </div>
+          <div class="favorites-grid" id="favorites-grid"></div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         SECTION 3: INTERACTIVE HEART SECTION
+         SECTION 3: THE PROPOSAL VIDEO CINEMA
+         ======================================================= -->
+    <section id="proposal" class="section section-proposal">
+      <div class="container">
+        <div class="proposal-layout">
+          <div class="proposal-video-wrap">
+            <div class="proposal-frame-glow" aria-hidden="true"></div>
+            <div class="proposal-phone-frame">
+              <video id="proposal-video" src="video/Propose.mp4" playsinline controls preload="metadata" aria-label="Romantic Proposal Video for Minakshi Thakur"></video>
+              <button type="button" id="proposal-play-overlay" class="proposal-play-overlay" aria-label="Play proposal video">
+                <span class="proposal-play-ring">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                </span>
+                <span class="proposal-play-text">Watch This Moment</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="proposal-story">
+            <span class="section-kicker">One Honest Question</span>
+            <h2 class="section-title">Always You</h2>
+            <p class="proposal-quote">
+              Through every laugh and every bold word you say,<br />
+              My heart keeps choosing you, day after day.
+            </p>
+
+            <!-- Live Elapsed Timer Since 14 November 2026, 11:30 PM IST -->
+            <div class="proposal-timer-card" aria-live="polite">
+              <span class="proposal-timer-label">Since 14 November 2026</span>
+              <div class="proposal-timer-grid" id="proposal-timer">
+                <div class="timer-unit">
+                  <span class="timer-value" id="timer-days">00</span>
+                  <span class="timer-name">Days</span>
+                </div>
+                <span class="timer-sep" aria-hidden="true">:</span>
+                <div class="timer-unit">
+                  <span class="timer-value" id="timer-hours">00</span>
+                  <span class="timer-name">Hours</span>
+                </div>
+                <span class="timer-sep" aria-hidden="true">:</span>
+                <div class="timer-unit">
+                  <span class="timer-value" id="timer-minutes">00</span>
+                  <span class="timer-name">Minutes</span>
+                </div>
+                <span class="timer-sep" aria-hidden="true">:</span>
+                <div class="timer-unit">
+                  <span class="timer-value" id="timer-seconds">00</span>
+                  <span class="timer-name">Seconds</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-badges">
+              <span class="proposal-pill">♥ Minakshi Thakur</span>
+              <span class="proposal-pill">Stay Happy Always</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: INTERACTIVE HEART SECTION
          ======================================================= -->
     <section id="heart" class="section section-heart">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Every Beat Whispers Your Name</span>
-          <h2 class="section-title">Touch My Heart, Babieeeeee</h2>
-          <p class="section-lead">Tap the beating crimson heart to release multilingual love whispers and see why you mean everything to me.</p>
+          <span class="section-kicker">Every Beat</span>
+          <h2 class="section-title">Tap My Heart, Babieeeeee</h2>
+          <p class="section-lead">One hundred twenty languages, one honest heartbeat.</p>
         </div>
 
         <div class="heart-stage">
@@ -211,17 +459,18 @@
               <span class="counter-label">Heartbeats for Minakshi</span>
             </div>
             <p class="heart-whisper-quote" id="heart-whisper-quote">
-              "In every lifetime, my heart would still search the crowd and choose you, Babieeeeee."
+              “Playful, fearless, honest, and sweet,<br />You make every heartbeat skip a beat.”
             </p>
             <p class="heart-lang-badge" id="heart-lang-badge">English — I LOVE YOU</p>
           </div>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>Made with 22,000 "I Love You"s in 120 languages for <strong>Minakshi Thakur (Babieeeeee)</strong> ♥</p>
+    <p>Happy Birthday, <strong>Minakshi Thakur</strong> — crafted with love, pride &amp; 22,000 roses in 120 languages ♥</p>
   </footer>
 
   <!-- Lightbox Modal for Gallery -->
@@ -250,6 +499,25 @@
       <input type="search" id="languages-search" class="languages-search" placeholder="Search a language (e.g. Hindi, Japanese, French, Maithili)..." aria-label="Search languages" />
       <div class="languages-grid" id="languages-grid"></div>
     </div>
+  </div>
+
+  <!-- Hidden Audio Elements: Song 1 (40s Birthday) -> Song 2 (Dil Diyan Gallan) -->
+  <audio id="audio-birthday" src="audio/Happy%20Birthday%20-%20Diljit%20Dosanjh.mp3" preload="auto"></audio>
+  <audio id="audio-romantic" src="audio/Dil%20Diyan%20Gallan(KoshalWorld.Com).mp3" preload="auto" loop></audio>
+
+  <!-- Floating Romantic Music Player Pill -->
+  <div class="music-player-pill" id="music-player-pill" aria-live="polite">
+    <button id="music-toggle-btn" class="music-icon-btn" type="button" aria-label="Play or pause background music">
+      <span class="music-bars" id="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-play-glyph" id="music-play-glyph" hidden>▶</span>
+    </button>
+    <div class="music-meta">
+      <span class="music-track-name" id="music-track-name">Happy Birthday — Diljit Dosanjh</span>
+      <span class="music-track-status" id="music-track-status">0:00 / 0:40 • Birthday Song</span>
+    </div>
+    <button id="music-next-btn" class="music-skip-btn" type="button" aria-label="Switch song" title="Switch to next song">⏭</button>
   </div>
 
   <!-- Vendor & Application Scripts (classic scripts for both http:// and file:// compatibility) -->

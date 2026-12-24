@@ -182,6 +182,20 @@
     }
 
     openBtn.addEventListener('click', function () {
+      if (typeof audioBirthday !== 'undefined' && audioBirthday && audioRomantic) {
+        userPausedMusic = false;
+        audioUnlocked = true;
+        removeGestureUnlockers();
+        if (activeTrack === 1) {
+          switchToRomanticSong();
+        } else if (audioRomantic.paused) {
+          audioRomantic.volume = targetVolume();
+          audioRomantic.play().then(function () {
+            musicPill.classList.remove('needs-gesture');
+            updateMusicUI(true);
+          }).catch(function () {});
+        }
+      }
       beginSurpriseSequence(false);
     });
 
@@ -214,6 +228,87 @@
     });
 
     // =========================================================
+    // MEMORIES WITH LOVE (TOGGLE PRIVATE COUPLE SECTION)
+    // =========================================================
+    const memoriesSection = document.getElementById('memories-with-love');
+    const openMemoriesBtn = document.getElementById('open-memories-btn');
+    const navMemoriesBtn = document.getElementById('nav-memories-btn');
+    const closeMemoriesBtn = document.getElementById('close-memories-btn');
+
+    function showMemoriesWithLove() {
+      if (!memoriesSection) return;
+      memoriesSection.hidden = false;
+      if (openMemoriesBtn) openMemoriesBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(function () {
+        memoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function hideMemoriesWithLove() {
+      if (!memoriesSection) return;
+      const pv = document.getElementById('proposal-video');
+      if (pv && !pv.paused) pv.pause();
+      memoriesSection.hidden = true;
+      if (openMemoriesBtn) openMemoriesBtn.setAttribute('aria-expanded', 'false');
+      const herGallery = document.getElementById('her-gallery');
+      if (herGallery) herGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (openMemoriesBtn) openMemoriesBtn.addEventListener('click', showMemoriesWithLove);
+    if (navMemoriesBtn) navMemoriesBtn.addEventListener('click', showMemoriesWithLove);
+    if (closeMemoriesBtn) closeMemoriesBtn.addEventListener('click', hideMemoriesWithLove);
+
+    // =========================================================
+    // PERSONAL FAMILY-SAFE GALLERY (personal_iv/attachments/)
+    // =========================================================
+    const PERSONAL_BASE = 'personal_iv/attachments/';
+    const PERSONAL_GRACE = [
+      { src: PERSONAL_BASE + '65475.jpg', pos: 'center 22%', alt: 'Minakshi reading peacefully in a blue saree' },
+      { src: PERSONAL_BASE + '65418.jpg', pos: 'center 45%', alt: 'Quiet reading moment' },
+      { src: PERSONAL_BASE + '65424.jpg', pos: 'center 18%', alt: 'Graceful traditional saree mirror portrait' }
+    ];
+    const PERSONAL_NATURE = [
+      { src: PERSONAL_BASE + '65473.jpg', pos: 'center 22%', alt: 'Minakshi smiling with lush green hills behind her' },
+      { src: PERSONAL_BASE + '65414.jpg', pos: 'center 20%', alt: 'Portrait beside a rustic stone wall' },
+      { src: PERSONAL_BASE + '65467.jpg', pos: 'center 22%', alt: 'Playful smile among green trees' },
+      { src: PERSONAL_BASE + '65417.jpg', pos: 'center 25%', alt: 'Capturing the beauty of the forest' }
+    ];
+    const PERSONAL_LIGHTS = [
+      { src: PERSONAL_BASE + '65461.jpg', pos: 'center 25%', alt: 'Surrounded by glowing golden lanterns' },
+      { src: PERSONAL_BASE + '65455.jpg', pos: 'center 25%', alt: 'Candid joyful laughter' },
+      { src: PERSONAL_BASE + '65470.jpg', pos: 'center 20%', alt: 'Graceful evening portrait in blue' },
+      { src: PERSONAL_BASE + '65458.jpg', pos: 'center 25%', alt: 'Smiling beneath soft evening lights' },
+      { src: PERSONAL_BASE + '65436.jpg', pos: 'center 25%', alt: 'Thoughtful candid moment' },
+      { src: PERSONAL_BASE + '65439.jpg', pos: 'center 22%', alt: 'Warm poised portrait' }
+    ];
+    const PERSONAL_FAMILY = [
+      { src: PERSONAL_BASE + '65433.jpg', pos: 'center 30%', alt: 'Family evening at Qutub Minar' },
+      { src: PERSONAL_BASE + '65445.jpg', pos: 'center 25%', alt: 'Happy mirror selfie with brother' },
+      { src: PERSONAL_BASE + '65451.jpg', pos: 'center 22%', alt: 'Smiling at India Gate at night' },
+      { src: PERSONAL_BASE + '65448.jpg', pos: 'center 45%', alt: 'India Gate lit beneath the moon' },
+      { src: PERSONAL_BASE + '65430.jpg', pos: 'center 30%', alt: 'Cherished family moment with grandfather' },
+      { src: PERSONAL_BASE + '65454.jpg', pos: 'center 22%', alt: 'Adorable little family member smiling' }
+    ];
+    const PERSONAL_CANDID = [
+      { src: PERSONAL_BASE + '65481.jpg', pos: 'center 30%', alt: 'Playful cute selfie' },
+      { src: PERSONAL_BASE + '65464.jpg', pos: 'center 30%', alt: 'Warm cafe evening candid' }
+    ];
+    const PERSONAL_VIDEOS = [
+      { file: '65487.mp4', rotate: false },
+      { file: '65493.mp4', rotate: false },
+      { file: '65482.mp4', rotate: true },
+      { file: '65490.mp4', rotate: true }
+    ];
+
+    function mountPhotoOnlyGroup(gridId, items) {
+      const container = document.getElementById(gridId);
+      if (!container) return;
+      items.forEach(function (item) {
+        container.appendChild(createPhotoOnlyCard(item));
+      });
+    }
+
+    // =========================================================
     // BIRTHDAY LETTER (WAX SEAL INTERACTION)
     // =========================================================
     const envelopeCover = document.getElementById('envelope-cover');
@@ -231,124 +326,89 @@
     unsealTextBtn.addEventListener('click', openBirthdayLetter);
 
     // =========================================================
-    // PHOTO GALLERY (6 CURATED MEMORIES + LOCAL PHOTO UPLOAD)
+    // PHOTO GALLERY (SEPARATED BY: MEETS, MEMORIES, MEM, FAVORITES)
     // =========================================================
-    const MEMORIES = [
+    const MEETS = [
       {
-        tag: 'Chapter I',
-        title: 'The First Smile',
-        desc: 'The moment your laughter lit up the room and quietly stole my heart forever.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="g1" cx="50%" cy="42%" r="65%">
-                <stop offset="0%" stop-color="#e11d48" stop-opacity="0.55"/>
-                <stop offset="60%" stop-color="#4c0519" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#070104"/>
-              </radialGradient>
-            </defs>
-            <rect width="400" height="300" fill="url(#g1)"/>
-            <circle cx="200" cy="128" r="56" fill="#fda4af" fill-opacity="0.18" stroke="#fda4af" stroke-opacity="0.45"/>
-            <circle cx="200" cy="128" r="34" fill="#ffe4e6" fill-opacity="0.22"/>
-            <path d="M120 230 Q200 170 280 230" stroke="#fb7185" stroke-width="2" fill="none" stroke-opacity="0.65"/>
-            <circle cx="110" cy="70" r="2" fill="#fff1f2"/><circle cx="310" cy="60" r="2.2" fill="#fda4af"/>
-            <circle cx="280" cy="95" r="1.5" fill="#fff"/><circle cx="90" cy="145" r="1.6" fill="#fda4af"/>
-            <text x="200" y="264" text-anchor="middle" fill="#fecdd3" font-family="Georgia, serif" font-style="italic" font-size="16">Where everything began</text>
-          </svg>`
+        tag: 'First Meet',
+        title: 'First Hello',
+        src: encodeURI('Image/first meet.jpg'),
+        pos: 'center 22%',
+        desc: 'A soft pink lotus and your honest grace,\nOne bright smile won my heart in that place.'
       },
       {
-        tag: 'Chapter II',
-        title: 'Crimson Moonlight',
-        desc: 'Late-night talks that turned hours into minutes and made every star feel closer.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1b040c"/>
-                <stop offset="65%" stop-color="#5b0821"/>
-                <stop offset="100%" stop-color="#090205"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="300" fill="url(#g2)"/>
-            <path d="M235 66 A48 48 0 1 0 278 135 A38 38 0 1 1 235 66 Z" fill="#ffe4e6" fill-opacity="0.88"/>
-            <circle cx="120" cy="82" r="2" fill="#fff"/><circle cx="155" cy="54" r="1.5" fill="#fda4af"/>
-            <circle cx="310" cy="86" r="2" fill="#fda4af"/><circle cx="84" cy="120" r="1.4" fill="#fff"/>
-            <path d="M0 245 Q110 215 200 238 T400 232 L400 300 L0 300 Z" fill="#060103"/>
-            <text x="200" y="272" text-anchor="middle" fill="#fda4af" font-family="Georgia, serif" font-style="italic" font-size="15">Under one quiet sky</text>
-          </svg>`
+        tag: '2nd Meet',
+        title: 'Second Magic',
+        src: encodeURI('Image/2nd meet.jpg'),
+        pos: 'center 22%',
+        desc: 'Playful charm and eyes shining bright,\nSeeing you again felt completely right.'
       },
       {
-        tag: 'Chapter III',
-        title: '22,000 Roses',
-        desc: 'Every petal in this universe carries your name, Minakshi — soft, fierce, and unforgettable.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="300" fill="#090205"/>
-            <circle cx="200" cy="135" r="95" fill="#e11d48" fill-opacity="0.16"/>
-            <g transform="translate(200,132)" fill="none" stroke="#fb7185" stroke-width="1.6">
-              <path d="M0 -48 C28 -48 42 -20 30 8 C18 32 -18 32 -30 8 C-42 -20 -28 -48 0 -48 Z" fill="#9f1239" fill-opacity="0.45"/>
-              <path d="M0 -34 C20 -34 28 -10 18 10 C8 24 -8 24 -18 10 C-28 -10 -20 -34 0 -34 Z" fill="#e11d48" fill-opacity="0.5"/>
-              <path d="M0 -18 C10 -18 14 -4 8 8 C3 14 -3 14 -8 8 C-14 -4 -10 -18 0 -18 Z" fill="#fda4af" fill-opacity="0.55"/>
-              <path d="M0 24 L0 95" stroke="#22c55e" stroke-width="2.5"/>
-              <path d="M0 58 Q28 45 36 62 Q18 75 0 58 Z" fill="#166534" stroke="#4ade80"/>
-            </g>
-            <text x="200" y="268" text-anchor="middle" fill="#fecdd3" font-family="Georgia, serif" font-style="italic" font-size="15">Blooming for Babieeeeee</text>
-          </svg>`
-      },
-      {
-        tag: 'Chapter IV',
-        title: 'Lantern Wishes',
-        desc: 'If I could send a lantern into the sky for every reason I adore you, night would turn to gold.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="300" fill="#0b0206"/>
-            <radialGradient id="gl" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fda4af" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#be123c" stop-opacity="0"/>
-            </radialGradient>
-            <circle cx="135" cy="115" r="46" fill="url(#gl)" fill-opacity="0.45"/>
-            <circle cx="255" cy="88" r="54" fill="url(#gl)" fill-opacity="0.55"/>
-            <circle cx="205" cy="168" r="38" fill="url(#gl)" fill-opacity="0.4"/>
-            <rect x="123" y="96" width="24" height="34" rx="8" fill="#fb7185" fill-opacity="0.85"/>
-            <rect x="240" y="66" width="30" height="42" rx="10" fill="#ffe4e6" fill-opacity="0.9"/>
-            <rect x="194" y="152" width="22" height="30" rx="7" fill="#f43f5e" fill-opacity="0.85"/>
-            <text x="200" y="266" text-anchor="middle" fill="#fda4af" font-family="Georgia, serif" font-style="italic" font-size="15">Every wish is you</text>
-          </svg>`
-      },
-      {
-        tag: 'Chapter V',
-        title: 'Your Favorite Song',
-        desc: 'Even in silence, my heart hums the melody of your voice, my sweet Babieeeeee.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="300" fill="#080104"/>
-            <path d="M30 165 Q95 95 160 165 T290 165 T380 140" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-opacity="0.7"/>
-            <path d="M20 175 Q105 225 190 155 T370 175" stroke="#fda4af" stroke-width="1.6" fill="none" stroke-opacity="0.55"/>
-            <circle cx="200" cy="148" r="44" fill="#be123c" fill-opacity="0.28" stroke="#fb7185" stroke-opacity="0.5"/>
-            <text x="200" y="156" text-anchor="middle" fill="#fff1f2" font-size="28">♥</text>
-            <text x="200" y="266" text-anchor="middle" fill="#fecdd3" font-family="Georgia, serif" font-style="italic" font-size="15">Our heartbeat rhythm</text>
-          </svg>`
-      },
-      {
-        tag: 'Chapter VI',
-        title: 'Forever Ahead',
-        desc: 'Here is to every birthday yet to come — holding your hand through all of them.',
-        art: `
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="g6" cx="50%" cy="55%" r="60%">
-                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.48"/>
-                <stop offset="100%" stop-color="#050103"/>
-              </radialGradient>
-            </defs>
-            <rect width="400" height="300" fill="url(#g6)"/>
-            <path d="M135 140 C135 112 175 112 200 142 C225 112 265 112 265 140 C265 168 225 168 200 142 C175 168 135 168 135 140 Z" fill="none" stroke="#fda4af" stroke-width="3"/>
-            <text x="200" y="266" text-anchor="middle" fill="#fff1f2" font-family="Georgia, serif" font-style="italic" font-size="15">Always &amp; forever, Minakshi</text>
-          </svg>`
+        tag: '3rd Day Meet',
+        title: 'Written On My Hand',
+        src: encodeURI('Image/3rd day meet add beautifull quote.jpg'),
+        pos: 'center 48%',
+        featuredQuote: '“Your name stayed on my hand that day,\nAnd never left my heart since.”',
+        desc: 'Fearless and real, you speak from the soul,\nBy day three, Minakshi, you had me whole.'
       }
     ];
 
-    const galleryGrid = document.getElementById('gallery-grid');
+    const MEMORIES_GROUP = [
+      {
+        tag: 'Memories',
+        title: 'My Whole World',
+        src: encodeURI('Image/memories.jpg'),
+        pos: 'center 25%',
+        desc: 'Beautiful, lively, and wonderfully true,\nMy whole world fits in one frame with you.'
+      },
+      {
+        tag: 'Memories',
+        title: 'Pure Sunshine',
+        src: encodeURI('Image/memories 1.jpg'),
+        pos: 'center 22%',
+        desc: 'No script, no filter, just joy on repeat,\nYou turn every simple moment sweet.'
+      }
+    ];
+
+    const MEM_GROUP = [
+      { src: encodeURI('Image/mem3.jpg'), pos: 'center 24%', alt: 'Sweet little memory' },
+      { src: encodeURI('Image/mem4.jpg'), pos: 'center 28%', alt: 'Sweet little memory' },
+      { src: encodeURI('Image/mem5.jpg'), pos: 'center 22%', alt: 'Sweet little memory' },
+      { src: encodeURI('Image/mem6.jpg'), pos: 'center 50%', alt: 'Sweet little memory' },
+      { src: encodeURI('Image/mem7.jpg'), pos: 'center 50%', isLandscape: true, alt: 'Sweet little memory' }
+    ];
+
+    const FAVORITES = [
+      {
+        tag: 'Favorite Heroine',
+        title: 'Katrina Kaif',
+        src: encodeURI('Image/katrina her fav heroine.jpg'),
+        pos: 'center top',
+        desc: 'Graceful and dazzling on every screen,\nStill second to you, my real-life queen.'
+      },
+      {
+        tag: 'Favorite Hero',
+        title: 'Salman Khan',
+        src: encodeURI('Image/salman her fav hero.jpg'),
+        pos: 'center top',
+        desc: 'Bold, iconic, and full of fun,\nSaved right here for my favorite one.'
+      }
+    ];
+
+    const MOONLIT_MEMORY = {
+      tag: 'Under The Moon',
+      title: 'Just The Way You Are',
+      src: encodeURI('Image/beautiful picture.webp'),
+      pos: 'center 45%',
+      desc: 'Shine like a star. Glow like the moon.\nStay just the way you are — don’t change yourself for anyone.'
+    };
+
+    const meetsGrid = document.getElementById('meets-grid');
+    const memoriesGrid = document.getElementById('memories-grid');
+    const memGrid = document.getElementById('mem-grid');
+    const favoritesGrid = document.getElementById('favorites-grid');
+    const moonlitMedia = document.getElementById('moonlit-media');
+    const moonlitViewBtn = document.getElementById('moonlit-view-btn');
     const galleryModal = document.getElementById('gallery-modal');
     const galleryModalMedia = document.getElementById('gallery-modal-media');
     const galleryModalTag = document.getElementById('gallery-modal-tag');
@@ -357,22 +417,48 @@
     const galleryModalClose = document.getElementById('gallery-modal-close');
 
     function openMemoryModal(mem) {
-      galleryModalMedia.innerHTML = mem.customSrc
-        ? `<img src="${mem.customSrc}" alt="${mem.title}" />`
-        : mem.art;
-      galleryModalTag.textContent = mem.tag;
-      galleryModalTitle.textContent = mem.title;
-      galleryModalDesc.textContent = mem.desc;
+      const imgSrc = mem.customSrc || mem.src;
+      const altText = mem.title || mem.alt || 'Memory';
+      galleryModalMedia.innerHTML = `<img src="${imgSrc}" alt="${altText}" style="object-position:${mem.pos || 'center 24%'}; object-fit:contain; background:#070104;" />`;
+      const captionWrap = galleryModal.querySelector('.modal-caption-wrap');
+      if (mem.photoOnly) {
+        captionWrap.hidden = true;
+      } else {
+        captionWrap.hidden = false;
+        galleryModalTag.textContent = mem.tag || '';
+        galleryModalTitle.textContent = mem.title || '';
+        galleryModalDesc.textContent = mem.featuredQuote ? `${mem.featuredQuote} — ${mem.desc}` : (mem.desc || '');
+      }
       galleryModal.hidden = false;
     }
 
-    MEMORIES.forEach(function (mem, index) {
+    function createPhotoOnlyCard(mem) {
       const card = document.createElement('article');
-      card.className = 'memory-card';
+      card.className = 'memory-card is-photo-only' + (mem.isLandscape ? ' is-landscape-card' : '');
 
       const media = document.createElement('div');
-      media.className = 'memory-media';
-      media.innerHTML = mem.art + `<span class="memory-tag">${mem.tag}</span>`;
+      media.className = 'memory-media' + (mem.isLandscape ? ' is-landscape' : '');
+      media.innerHTML = `<img src="${mem.src}" alt="${mem.alt}" loading="lazy" style="object-position:${mem.pos || 'center 24%'}" />`;
+      media.addEventListener('click', function () {
+        openMemoryModal(Object.assign({ photoOnly: true }, mem));
+      });
+
+      card.appendChild(media);
+      return card;
+    }
+
+    function createGalleryCard(mem, keyPrefix, index, allowReplace) {
+      const card = document.createElement('article');
+      card.className = 'memory-card'
+        + (mem.featuredQuote ? ' is-featured-quote' : '')
+        + (mem.isLandscape ? ' is-landscape-card' : '');
+
+      const media = document.createElement('div');
+      media.className = 'memory-media' + (mem.isLandscape ? ' is-landscape' : '');
+      const quoteOverlay = mem.featuredQuote
+        ? `<div class="memory-quote-badge">${mem.featuredQuote}</div>`
+        : '';
+      media.innerHTML = `<img src="${mem.src}" alt="${mem.title}" loading="lazy" style="object-position:${mem.pos || 'center 24%'}" /><span class="memory-tag">${mem.tag}</span>${quoteOverlay}`;
       media.addEventListener('click', function () {
         openMemoryModal(mem);
       });
@@ -384,27 +470,32 @@
       const actions = document.createElement('div');
       actions.className = 'memory-actions';
 
-      const inputId = `photo-upload-${index}`;
-      const label = document.createElement('label');
-      label.className = 'upload-photo-label';
-      label.setAttribute('for', inputId);
-      label.textContent = 'Add Photo';
+      if (allowReplace) {
+        const inputId = `${keyPrefix}-upload-${index}`;
+        const label = document.createElement('label');
+        label.className = 'upload-photo-label';
+        label.setAttribute('for', inputId);
+        label.textContent = 'Swap Photo';
 
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = 'image/*';
-      input.id = inputId;
-      input.className = 'upload-photo-input';
-      input.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          mem.customSrc = ev.target.result;
-          media.innerHTML = `<img src="${mem.customSrc}" alt="${mem.title}" /><span class="memory-tag">${mem.tag}</span>`;
-        };
-        reader.readAsDataURL(file);
-      });
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.id = inputId;
+        input.className = 'upload-photo-input';
+        input.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            mem.customSrc = ev.target.result;
+            media.innerHTML = `<img src="${mem.customSrc}" alt="${mem.title}" style="object-position:${mem.pos || 'center 24%'}" /><span class="memory-tag">${mem.tag}</span>${quoteOverlay}`;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        actions.appendChild(label);
+        actions.appendChild(input);
+      }
 
       const viewBtn = document.createElement('button');
       viewBtn.type = 'button';
@@ -414,15 +505,55 @@
         openMemoryModal(mem);
       });
 
-      actions.appendChild(label);
-      actions.appendChild(input);
       actions.appendChild(viewBtn);
       body.appendChild(actions);
 
       card.appendChild(media);
       card.appendChild(body);
-      galleryGrid.appendChild(card);
-    });
+      return card;
+    }
+
+    if (meetsGrid) {
+      MEETS.forEach(function (mem, index) {
+        meetsGrid.appendChild(createGalleryCard(mem, 'meet', index, true));
+      });
+    }
+    if (memoriesGrid) {
+      MEMORIES_GROUP.forEach(function (mem, index) {
+        memoriesGrid.appendChild(createGalleryCard(mem, 'memories', index, true));
+      });
+    }
+    if (memGrid) {
+      MEM_GROUP.forEach(function (mem) {
+        memGrid.appendChild(createPhotoOnlyCard(mem));
+      });
+    }
+
+    // Mount family-safe personal_iv photos
+    mountPhotoOnlyGroup('personal-grace-grid', PERSONAL_GRACE);
+    mountPhotoOnlyGroup('personal-nature-grid', PERSONAL_NATURE);
+    mountPhotoOnlyGroup('personal-lights-grid', PERSONAL_LIGHTS);
+    mountPhotoOnlyGroup('personal-family-grid', PERSONAL_FAMILY);
+    mountPhotoOnlyGroup('personal-candid-grid', PERSONAL_CANDID);
+
+    if (favoritesGrid) {
+      FAVORITES.forEach(function (mem, index) {
+        favoritesGrid.appendChild(createGalleryCard(mem, 'fav', index, false));
+      });
+    }
+
+    if (moonlitMedia) {
+      moonlitMedia.addEventListener('click', function () { openMemoryModal(MOONLIT_MEMORY); });
+      moonlitMedia.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMemoryModal(MOONLIT_MEMORY);
+        }
+      });
+    }
+    if (moonlitViewBtn) {
+      moonlitViewBtn.addEventListener('click', function () { openMemoryModal(MOONLIT_MEMORY); });
+    }
 
     galleryModalClose.addEventListener('click', function () {
       galleryModal.hidden = true;
@@ -430,6 +561,363 @@
     galleryModal.addEventListener('click', function (e) {
       if (e.target === galleryModal) galleryModal.hidden = true;
     });
+
+    // =========================================================
+    // DUAL-SONG AUDIO ENGINE (40s Birthday Song -> 2nd Song)
+    // =========================================================
+    const BIRTHDAY_LIMIT_SEC = 40;
+    const BASE_VOLUME = 0.85;
+    const DUCKED_VOLUME = 0.14;
+
+    const audioBirthday = document.getElementById('audio-birthday');
+    const audioRomantic = document.getElementById('audio-romantic');
+    const musicPill = document.getElementById('music-player-pill');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicNextBtn = document.getElementById('music-next-btn');
+    const musicBars = document.getElementById('music-bars');
+    const musicPlayGlyph = document.getElementById('music-play-glyph');
+    const musicTrackName = document.getElementById('music-track-name');
+    const musicTrackStatus = document.getElementById('music-track-status');
+
+    let activeTrack = 1; // 1 = Happy Birthday (40s), 2 = Dil Diyan Gallan
+    let isSwitchingTrack = false;
+    let isVideoDucked = false;
+    let userPausedMusic = false;
+    let audioUnlocked = false;
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function targetVolume() {
+      return isVideoDucked ? DUCKED_VOLUME : BASE_VOLUME;
+    }
+
+    function getActiveAudio() {
+      return activeTrack === 1 ? audioBirthday : audioRomantic;
+    }
+
+    function updateMusicUI(isPlaying, statusOverride) {
+      if (!musicPill) return;
+      musicBars.hidden = !isPlaying;
+      musicPlayGlyph.hidden = isPlaying;
+
+      if (activeTrack === 1) {
+        musicTrackName.textContent = 'Happy Birthday — Diljit Dosanjh';
+        const cur = formatTime(audioBirthday.currentTime);
+        musicTrackStatus.textContent = statusOverride || `${cur} / 0:40 • Birthday Song`;
+      } else {
+        musicTrackName.textContent = 'Dil Diyan Gallan';
+        musicTrackStatus.textContent = statusOverride || (isPlaying ? 'Now Playing • Forever Yours' : 'Paused');
+      }
+    }
+
+    function fadeVolume(audioEl, toVol, durationMs, onDone) {
+      const fromVol = audioEl.volume;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / durationMs);
+        audioEl.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * t));
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function switchToRomanticSong() {
+      if (isSwitchingTrack || activeTrack === 2) return;
+      isSwitchingTrack = true;
+      activeTrack = 2;
+
+      if (!audioBirthday.paused) {
+        fadeVolume(audioBirthday, 0, 900, function () {
+          audioBirthday.pause();
+          if (audioBirthday.currentTime > 0.05) audioBirthday.currentTime = 0;
+          isSwitchingTrack = false;
+        });
+      } else {
+        audioBirthday.pause();
+        if (audioBirthday.currentTime > 0.05) audioBirthday.currentTime = 0;
+        isSwitchingTrack = false;
+      }
+
+      if (audioRomantic.currentTime > 0.05) audioRomantic.currentTime = 0;
+      audioRomantic.volume = 0.02;
+      const p = audioRomantic.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          musicPill.classList.remove('needs-gesture');
+          fadeVolume(audioRomantic, targetVolume(), 1400);
+          updateMusicUI(true);
+        }).catch(function () {
+          updateMusicUI(false, 'Tap play for Dil Diyan Gallan');
+        });
+      } else {
+        fadeVolume(audioRomantic, targetVolume(), 1400);
+        updateMusicUI(true);
+      }
+    }
+
+    function switchToBirthdaySong() {
+      isSwitchingTrack = false;
+      activeTrack = 1;
+      audioRomantic.pause();
+      audioRomantic.currentTime = 0;
+      audioBirthday.currentTime = 0;
+      audioBirthday.volume = targetVolume();
+      audioBirthday.play().then(function () {
+        musicPill.classList.remove('needs-gesture');
+        updateMusicUI(true);
+      }).catch(function () {
+        updateMusicUI(false, 'Tap play to start');
+      });
+    }
+
+    function tryStartAudio() {
+      if (userPausedMusic || audioUnlocked) return;
+      const el = getActiveAudio();
+      el.volume = targetVolume();
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(function () {
+          audioUnlocked = true;
+          musicPill.classList.remove('needs-gesture');
+          updateMusicUI(true);
+          removeGestureUnlockers();
+        }).catch(function () {
+          // Browser blocked autoplay until first user gesture
+          musicPill.classList.add('needs-gesture');
+          updateMusicUI(false, 'Tap anywhere to start music');
+        });
+      }
+    }
+
+    function onFirstGesture(e) {
+      if (e.target && (e.target.closest('#open-surprise-btn') || e.target.closest('#music-toggle-btn') || e.target.closest('#proposal-video') || e.target.closest('#proposal-play-overlay'))) {
+        return;
+      }
+      tryStartAudio();
+    }
+
+    function removeGestureUnlockers() {
+      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+    }
+
+    if (audioBirthday && audioRomantic) {
+      audioBirthday.volume = BASE_VOLUME;
+      audioRomantic.volume = BASE_VOLUME;
+
+      // Monitor exact 40-second playback mark on the birthday song (plus gentle interval backup)
+      function checkBirthdayCutoff() {
+        if (activeTrack !== 1) return;
+        updateMusicUI(!audioBirthday.paused);
+        if (audioBirthday.currentTime >= BIRTHDAY_LIMIT_SEC) {
+          switchToRomanticSong();
+        }
+      }
+      audioBirthday.addEventListener('timeupdate', checkBirthdayCutoff);
+      setInterval(function () {
+        if (activeTrack === 1 && !audioBirthday.paused) {
+          checkBirthdayCutoff();
+        }
+      }, 250);
+
+      // Fallback if birthday track ends before 40s
+      audioBirthday.addEventListener('ended', function () {
+        if (activeTrack === 1) switchToRomanticSong();
+      });
+
+      audioRomantic.addEventListener('play', function () {
+        if (activeTrack === 2) updateMusicUI(true);
+      });
+      audioRomantic.addEventListener('pause', function () {
+        if (activeTrack === 2 && !isSwitchingTrack) updateMusicUI(false);
+      });
+      audioBirthday.addEventListener('pause', function () {
+        if (activeTrack === 1 && !isSwitchingTrack) updateMusicUI(false);
+      });
+
+      // Attempt instant autoplay on page load, with seamless first-gesture fallback
+      tryStartAudio();
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('keydown', onFirstGesture, true);
+
+      musicToggleBtn.addEventListener('click', function () {
+        const el = getActiveAudio();
+        if (el.paused) {
+          userPausedMusic = false;
+          audioUnlocked = true;
+          el.volume = targetVolume();
+          el.play().then(function () {
+            musicPill.classList.remove('needs-gesture');
+            removeGestureUnlockers();
+            updateMusicUI(true);
+          }).catch(function () {});
+        } else {
+          userPausedMusic = true;
+          el.pause();
+          updateMusicUI(false, 'Paused');
+        }
+      });
+
+      musicNextBtn.addEventListener('click', function () {
+        userPausedMusic = false;
+        audioUnlocked = true;
+        removeGestureUnlockers();
+        if (activeTrack === 1) {
+          switchToRomanticSong();
+        } else {
+          switchToBirthdaySong();
+        }
+      });
+    }
+
+    // =========================================================
+    // PROPOSAL LIVE TIMER (Since 14 November 2026, 11:30 PM IST)
+    // =========================================================
+    const PROPOSAL_TIMESTAMP = new Date('2026-11-14T23:30:00+05:30').getTime();
+    const timerDaysEl = document.getElementById('timer-days');
+    const timerHoursEl = document.getElementById('timer-hours');
+    const timerMinutesEl = document.getElementById('timer-minutes');
+    const timerSecondsEl = document.getElementById('timer-seconds');
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function updateProposalTimer() {
+      if (!timerDaysEl || !timerHoursEl || !timerMinutesEl || !timerSecondsEl) return;
+      const diffMs = Math.max(0, Date.now() - PROPOSAL_TIMESTAMP);
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      timerDaysEl.textContent = pad2(days);
+      timerHoursEl.textContent = pad2(hours);
+      timerMinutesEl.textContent = pad2(minutes);
+      timerSecondsEl.textContent = pad2(seconds);
+    }
+
+    updateProposalTimer();
+    setInterval(updateProposalTimer, 1000);
+
+    // =========================================================
+    // PERSONAL VIDEO REELS (with mutual pause & music ducking)
+    // =========================================================
+    const herVideosGrid = document.getElementById('her-videos-grid');
+    const herVideosLandscapeGrid = document.getElementById('her-videos-landscape-grid');
+    const allMediaVideos = [];
+
+    function pauseOtherVideos(currentVideo) {
+      allMediaVideos.forEach(function (v) {
+        if (v !== currentVideo && !v.paused) v.pause();
+      });
+    }
+
+    function updateGlobalVideoDucking() {
+      const anyPlaying = allMediaVideos.some(function (v) { return !v.paused && !v.ended; });
+      isVideoDucked = anyPlaying;
+      const el = getActiveAudio();
+      if (el && !el.paused) {
+        fadeVolume(el, anyPlaying ? DUCKED_VOLUME : BASE_VOLUME, anyPlaying ? 400 : 650);
+      }
+    }
+
+    if (herVideosGrid) {
+      PERSONAL_VIDEOS.forEach(function (item, idx) {
+        const card = document.createElement('div');
+        card.className = 'personal-video-card' + (item.rotate ? ' is-rotated-landscape' : '');
+
+        const video = document.createElement('video');
+        video.src = PERSONAL_BASE + item.file;
+        video.playsInline = true;
+        // Native controls only on unrotated videos so controls stay upright
+        video.controls = !item.rotate;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', `Minakshi joyful moment video ${idx + 1}`);
+        allMediaVideos.push(video);
+
+        const overlay = document.createElement('button');
+        overlay.type = 'button';
+        overlay.className = 'personal-video-overlay';
+        overlay.setAttribute('aria-label', `Play video ${idx + 1}`);
+        overlay.innerHTML = `<span class="personal-video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>`;
+
+        overlay.addEventListener('click', function () {
+          overlay.classList.add('is-hidden');
+          video.play().catch(function () {});
+        });
+
+        if (item.rotate) {
+          // Click upright landscape video frame to pause/resume cleanly
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('.personal-video-overlay')) return;
+            if (video.paused) {
+              video.play().catch(function () {});
+            } else {
+              video.pause();
+            }
+          });
+        }
+
+        video.addEventListener('play', function () {
+          overlay.classList.add('is-hidden');
+          pauseOtherVideos(video);
+          updateGlobalVideoDucking();
+        });
+        video.addEventListener('pause', function () {
+          if (item.rotate) overlay.classList.remove('is-hidden');
+          updateGlobalVideoDucking();
+        });
+        video.addEventListener('ended', function () {
+          overlay.classList.remove('is-hidden');
+          updateGlobalVideoDucking();
+        });
+
+        card.appendChild(video);
+        card.appendChild(overlay);
+        if (item.rotate && herVideosLandscapeGrid) {
+          herVideosLandscapeGrid.appendChild(card);
+        } else {
+          herVideosGrid.appendChild(card);
+        }
+      });
+    }
+
+    // =========================================================
+    // PROPOSAL VIDEO CINEMA (with smooth music ducking)
+    // =========================================================
+    const proposalVideo = document.getElementById('proposal-video');
+    const proposalPlayOverlay = document.getElementById('proposal-play-overlay');
+
+    if (proposalVideo && proposalPlayOverlay) {
+      allMediaVideos.push(proposalVideo);
+      proposalPlayOverlay.addEventListener('click', function () {
+        proposalPlayOverlay.classList.add('is-hidden');
+        proposalVideo.play().catch(function () {});
+      });
+
+      proposalVideo.addEventListener('play', function () {
+        proposalPlayOverlay.classList.add('is-hidden');
+        pauseOtherVideos(proposalVideo);
+        updateGlobalVideoDucking();
+      });
+
+      proposalVideo.addEventListener('pause', updateGlobalVideoDucking);
+      proposalVideo.addEventListener('ended', function () {
+        proposalPlayOverlay.classList.remove('is-hidden');
+        updateGlobalVideoDucking();
+      });
+    }
 
     // =========================================================
     // INTERACTIVE HEART SECTION
@@ -441,12 +929,12 @@
     const heartBurstContainer = document.getElementById('heart-burst-container');
 
     const LOVE_NOTES = [
-      '"In every lifetime, my heart would still search the crowd and choose you, Babieeeeee."',
-      '"Your laugh is my favorite sound in any of the 120 languages on Earth."',
-      '"Every day with you, Minakshi, feels like my favorite chapter being written."',
-      '"Even 22,000 roses couldn’t outshine the way you light up a room."',
-      '"Happy Birthday to my safest place, my brightest dream, and my forever."',
-      '"No matter where life takes us, my hand belongs in yours."'
+      '“Playful, fearless, honest, and sweet,\nYou make every heartbeat skip a beat.”',
+      '“You laugh out loud and speak your mind,\nA rare kind of magic, one of a kind.”',
+      '“Non-stop fun with the prettiest grace,\nYou bring instant sunshine to every place.”',
+      '“Cute little chaos, endlessly bright,\nYou turn every dull day into pure light.”',
+      '“Happy Birthday, Minakshi — stay joyful and free,\nMay you keep smiling eternally.”',
+      '“No filter, no fear, just heart through and through,\nThe best part of life is simply you.”'
     ];
 
     let heartCounter = 22000;
