@@ -79,11 +79,36 @@
       }
     }
 
+    function spawnFloatingLantern() {
+      if (!heartsLayer) return;
+      const lantern = document.createElement('span');
+      lantern.className = 'floating-lantern';
+      lantern.style.left = (5 + Math.random() * 90).toFixed(1) + 'vw';
+      const w = 15 + Math.random() * 22; // varied distant to foreground sky lanterns
+      lantern.style.setProperty('--lw', w.toFixed(0) + 'px');
+      const dur = 11 + Math.random() * 7;
+      lantern.style.setProperty('--dur', dur.toFixed(2) + 's');
+      lantern.style.setProperty('--drift', ((Math.random() - 0.5) * 85).toFixed(0) + 'px');
+      lantern.style.setProperty('--rot', ((Math.random() - 0.5) * 12).toFixed(1) + 'deg');
+      lantern.style.setProperty('--max-op', (0.62 + Math.random() * 0.34).toFixed(2));
+      lantern.style.setProperty('--flick', (1.0 + Math.random() * 0.8).toFixed(2) + 's');
+      lantern.innerHTML = '<span class="lantern-body"><span class="lantern-rim"></span><span class="lantern-flame"></span></span>';
+      heartsLayer.appendChild(lantern);
+      setTimeout(function () {
+        if (lantern.parentNode) lantern.parentNode.removeChild(lantern);
+      }, (dur + 0.6) * 1000);
+    }
+
     function spawnFloatingHeart() {
       if (!heartsLayer) return;
+      const roll = Math.random();
+      if (roll < 0.30) {
+        spawnFloatingLantern();
+        return;
+      }
       const el = document.createElement('span');
       el.className = 'floating-heart';
-      el.textContent = Math.random() < 0.25 ? '❀' : '♥';
+      el.textContent = roll < 0.52 ? '❀' : '♥';
       el.style.left = (4 + Math.random() * 92).toFixed(1) + 'vw';
       el.style.fontSize = (12 + Math.random() * 18).toFixed(0) + 'px';
       el.style.setProperty('--dur', (7.5 + Math.random() * 5.0).toFixed(2) + 's');
@@ -98,10 +123,13 @@
 
     function startFloatingHearts() {
       stopFloatingHearts();
+      for (let i = 0; i < 4; i++) {
+        setTimeout(spawnFloatingLantern, i * 380);
+      }
       for (let i = 0; i < 8; i++) {
         setTimeout(spawnFloatingHeart, i * 240);
       }
-      heartSpawnerTimer = setInterval(spawnFloatingHeart, 680);
+      heartSpawnerTimer = setInterval(spawnFloatingHeart, 620);
     }
 
     function stopFloatingHearts() {

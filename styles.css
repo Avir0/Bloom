@@ -78,6 +78,115 @@ button, a {
   }
 }
 
+/* Pure CSS Glowing Floating Sky Lanterns (No Images) */
+.floating-lantern {
+  position: fixed;
+  display: block;
+  bottom: -64px;
+  width: var(--lw, 28px);
+  height: calc(var(--lw, 28px) * 1.28);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: floatLanternUp var(--dur, 13s) linear forwards;
+  filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.72));
+}
+
+.floating-lantern::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 186, 116, 0.34) 0%, rgba(234, 88, 12, 0.12) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.lantern-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 38% 38% 24% 24% / 14% 14% 10% 10%;
+  background:
+    radial-gradient(ellipse at 50% 88%, #fffbeb 0%, #fde68a 20%, rgba(251, 146, 60, 0.95) 48%, rgba(194, 65, 12, 0.9) 82%, rgba(124, 45, 18, 0.88) 100%);
+  box-shadow: inset 0 0 8px rgba(255, 247, 237, 0.55), inset 0 -4px 8px rgba(254, 240, 138, 0.72);
+  overflow: hidden;
+  transform: perspective(90px) rotateX(-8deg);
+}
+
+/* Subtle vertical paper fold ribs */
+.lantern-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 18%,
+    rgba(124, 45, 18, 0.24) 22%,
+    transparent 26%,
+    transparent 47%,
+    rgba(124, 45, 18, 0.18) 50%,
+    transparent 53%,
+    transparent 74%,
+    rgba(124, 45, 18, 0.24) 78%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+.lantern-rim {
+  position: absolute;
+  display: block;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 65%, #fff7ed 0%, #fde047 26%, #9a3412 68%, #431407 100%);
+  border: 1px solid rgba(120, 53, 15, 0.85);
+}
+
+.lantern-flame {
+  position: absolute;
+  display: block;
+  left: 50%;
+  bottom: 6%;
+  width: 24%;
+  height: 22%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 65%, #ffffff 0%, #fef08a 48%, rgba(249, 115, 22, 0.7) 100%);
+  box-shadow: 0 0 8px #fef08a, 0 0 14px rgba(251, 146, 60, 0.9);
+  animation: lanternFlicker var(--flick, 1.3s) ease-in-out infinite alternate;
+}
+
+@keyframes lanternFlicker {
+  0% { transform: translateX(-50%) scaleY(0.92) scaleX(0.96); opacity: 0.88; }
+  50% { transform: translateX(-50%) scaleY(1.12) scaleX(1.04); opacity: 1; }
+  100% { transform: translateX(-50%) scaleY(0.96) scaleX(0.94); opacity: 0.9; }
+}
+
+@keyframes floatLanternUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-op, 0.92);
+  }
+  35% {
+    transform: translate3d(calc(var(--drift, 40px) * 0.45), -38vh, 0) scale(0.95) rotate(var(--rot, 5deg));
+  }
+  70% {
+    transform: translate3d(calc(var(--drift, 40px) * -0.2), -76vh, 0) scale(1.02) rotate(calc(var(--rot, 5deg) * -0.7));
+    opacity: var(--max-op, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), -114vh, 0) scale(1.08) rotate(var(--rot, 6deg));
+    opacity: 0;
+  }
+}
+
 /* Navigation */
 .site-nav {
   position: fixed;
@@ -357,6 +466,74 @@ button, a {
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--blush);
+}
+
+/* Stage D Family-Safe Portrait Card */
+.reveal-portrait-card {
+  padding: 16px;
+}
+
+.reveal-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(253, 164, 175, 0.36);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7), 0 0 32px rgba(225, 29, 72, 0.22);
+}
+
+.reveal-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.reveal-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px 12px 12px;
+  background: linear-gradient(180deg, transparent 58%, rgba(6, 1, 3, 0.9) 100%);
+  text-align: center;
+}
+
+.reveal-photo-title {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+  line-height: 1.15;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+}
+
+/* Private Love Reveal Banner (Inside Memories with Love) */
+.section-love-banner {
+  background: radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.22), transparent 65%);
+}
+
+.love-banner-card {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  padding: clamp(36px, 6vw, 60px) clamp(20px, 5vw, 48px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(28, 5, 13, 0.9), rgba(10, 2, 5, 0.96));
+  border: 1px solid rgba(253, 164, 175, 0.36);
+  box-shadow: 0 0 60px rgba(225, 29, 72, 0.26), 0 28px 72px rgba(0, 0, 0, 0.72);
+}
+
+.love-banner-title {
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+}
+
+.love-banner-subtitle {
+  margin: 0 auto;
+  font-size: clamp(1rem, 2vw, 1.18rem);
 }
 
 /* =========================================================

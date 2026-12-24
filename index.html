@@ -75,12 +75,15 @@
         </div>
       </div>
 
-      <!-- Stage D: Final Reveal Overlay -->
+      <!-- Stage D: Final Reveal Overlay (Family-Safe Portrait + Birthday Title) -->
       <div class="final-reveal" id="final-reveal" hidden>
-        <div class="reveal-card">
-          <p class="reveal-badge">22,000 TIMES I LOVE YOU</p>
-          <h2 class="reveal-title">Happy Birthday, My Babieeeeee!</h2>
-          <p class="reveal-subtitle">Every language in this world says the same thing — I LOVE YOU.</p>
+        <div class="reveal-card reveal-portrait-card">
+          <div class="reveal-photo-wrap">
+            <img src="personal_iv/attachments/65470.jpg" alt="Minakshi Thakur smiling warmly" class="reveal-photo" />
+            <div class="reveal-photo-overlay">
+              <h2 class="reveal-title reveal-photo-title">Happy Birthday, Minakshi Thakur</h2>
+            </div>
+          </div>
 
           <div class="reveal-actions">
             <button id="replay-btn" class="btn-romantic-primary" type="button">
@@ -233,6 +236,17 @@
           <button type="button" id="close-memories-btn" class="btn-romantic-ghost">Hide Memories</button>
         </div>
       </div>
+
+      <!-- Moved Romantic Reveal Section (Shown only inside Memories with Love) -->
+      <section class="section section-love-banner" aria-label="22,000 Times I Love You">
+        <div class="container">
+          <div class="love-banner-card">
+            <p class="reveal-badge">22,000 TIMES I LOVE YOU</p>
+            <h2 class="reveal-title love-banner-title">Happy Birthday, My Babieeeeee!</h2>
+            <p class="reveal-subtitle love-banner-subtitle">Every language in this world says the same thing — I LOVE YOU.</p>
+          </div>
+        </div>
+      </section>
 
     <!-- =======================================================
          SECTION 1: BIRTHDAY LOVE LETTER
