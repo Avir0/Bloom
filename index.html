@@ -515,9 +515,23 @@
     </div>
   </div>
 
-  <!-- Hidden Audio Elements: Song 1 (40s Birthday) -> Song 2 (Dil Diyan Gallan) -->
-  <audio id="audio-birthday" src="audio/Happy%20Birthday%20-%20Diljit%20Dosanjh.mp3" preload="auto"></audio>
-  <audio id="audio-romantic" src="audio/Dil%20Diyan%20Gallan(KoshalWorld.Com).mp3" preload="auto" loop></audio>
+  <!-- Secret Code Modal for Memories with Love -->
+  <div class="modal-backdrop" id="memories-code-modal" hidden role="dialog" aria-modal="true" aria-labelledby="memories-code-title">
+    <div class="modal-panel code-modal-panel">
+      <button class="modal-close" id="memories-code-close" type="button" aria-label="Close code prompt">×</button>
+      <span class="section-kicker">Memories with Love</span>
+      <h3 id="memories-code-title" class="code-modal-title">Enter Secret Code</h3>
+      <form id="memories-code-form" class="code-modal-form" autocomplete="off">
+        <input type="password" id="memories-code-input" class="code-modal-input" inputmode="numeric" maxlength="4" placeholder="••" aria-label="Enter secret code" />
+        <p id="memories-code-error" class="code-modal-error" hidden>Wrong code, try again ♥</p>
+        <button type="submit" class="btn-romantic-primary code-submit-btn">Unlock Memories</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Audio Elements: Song 1 (Autoplay 40s Birthday) -> Song 2 (Dil Diyan Gallan) -->
+  <audio id="audio-birthday" src="audio/Happy%20Birthday%20-%20Diljit%20Dosanjh.mp3" autoplay playsinline preload="auto"></audio>
+  <audio id="audio-romantic" src="audio/Dil%20Diyan%20Gallan(KoshalWorld.Com).mp3" playsinline preload="auto" loop></audio>
 
   <!-- Floating Romantic Music Player Pill -->
   <div class="music-player-pill" id="music-player-pill" aria-live="polite">

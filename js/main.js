@@ -256,20 +256,47 @@
     });
 
     // =========================================================
-    // MEMORIES WITH LOVE (TOGGLE PRIVATE COUPLE SECTION)
+    // MEMORIES WITH LOVE (CODE-GATED PRIVATE COUPLE SECTION)
     // =========================================================
+    const MEMORIES_ACCESS_CODE = '25';
     const memoriesSection = document.getElementById('memories-with-love');
     const openMemoriesBtn = document.getElementById('open-memories-btn');
     const navMemoriesBtn = document.getElementById('nav-memories-btn');
     const closeMemoriesBtn = document.getElementById('close-memories-btn');
+    const codeModal = document.getElementById('memories-code-modal');
+    const codeCloseBtn = document.getElementById('memories-code-close');
+    const codeForm = document.getElementById('memories-code-form');
+    const codeInput = document.getElementById('memories-code-input');
+    const codeError = document.getElementById('memories-code-error');
 
-    function showMemoriesWithLove() {
+    function revealMemoriesSection() {
       if (!memoriesSection) return;
       memoriesSection.hidden = false;
       if (openMemoriesBtn) openMemoriesBtn.setAttribute('aria-expanded', 'true');
       setTimeout(function () {
         memoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
+    }
+
+    function openCodePrompt() {
+      if (!memoriesSection) return;
+      if (!memoriesSection.hidden) {
+        memoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (!codeModal) {
+        revealMemoriesSection();
+        return;
+      }
+      codeError.hidden = true;
+      codeInput.value = '';
+      codeInput.classList.remove('is-shake');
+      codeModal.hidden = false;
+      setTimeout(function () { codeInput.focus(); }, 60);
+    }
+
+    function closeCodePrompt() {
+      if (codeModal) codeModal.hidden = true;
     }
 
     function hideMemoriesWithLove() {
@@ -282,9 +309,31 @@
       if (herGallery) herGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    if (openMemoriesBtn) openMemoriesBtn.addEventListener('click', showMemoriesWithLove);
-    if (navMemoriesBtn) navMemoriesBtn.addEventListener('click', showMemoriesWithLove);
+    if (openMemoriesBtn) openMemoriesBtn.addEventListener('click', openCodePrompt);
+    if (navMemoriesBtn) navMemoriesBtn.addEventListener('click', openCodePrompt);
     if (closeMemoriesBtn) closeMemoriesBtn.addEventListener('click', hideMemoriesWithLove);
+    if (codeCloseBtn) codeCloseBtn.addEventListener('click', closeCodePrompt);
+    if (codeModal) {
+      codeModal.addEventListener('click', function (e) {
+        if (e.target === codeModal) closeCodePrompt();
+      });
+    }
+    if (codeForm) {
+      codeForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (codeInput.value.trim() === MEMORIES_ACCESS_CODE) {
+          closeCodePrompt();
+          revealMemoriesSection();
+        } else {
+          codeError.hidden = false;
+          codeInput.classList.remove('is-shake');
+          void codeInput.offsetWidth; // restart shake animation
+          codeInput.classList.add('is-shake');
+          codeInput.value = '';
+          codeInput.focus();
+        }
+      });
+    }
 
     // =========================================================
     // PERSONAL FAMILY-SAFE GALLERY (personal_iv/attachments/)
@@ -711,6 +760,13 @@
       if (userPausedMusic || audioUnlocked) return;
       const el = getActiveAudio();
       el.volume = targetVolume();
+      if (!el.paused) {
+        audioUnlocked = true;
+        musicPill.classList.remove('needs-gesture');
+        updateMusicUI(true);
+        removeGestureUnlockers();
+        return;
+      }
       const playPromise = el.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.then(function () {
@@ -719,7 +775,7 @@
           updateMusicUI(true);
           removeGestureUnlockers();
         }).catch(function () {
-          // Browser blocked autoplay until first user gesture
+          // Browser blocked unmuted autoplay until first user gesture
           musicPill.classList.add('needs-gesture');
           updateMusicUI(false, 'Tap anywhere to start music');
         });
@@ -735,6 +791,8 @@
 
     function removeGestureUnlockers() {
       document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('touchstart', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
     }
 
@@ -772,9 +830,13 @@
         if (activeTrack === 1 && !isSwitchingTrack) updateMusicUI(false);
       });
 
-      // Attempt instant autoplay on page load, with seamless first-gesture fallback
+      // Attempt instant autoplay on load, canplay & full load, with seamless first-gesture fallback
       tryStartAudio();
+      audioBirthday.addEventListener('canplay', tryStartAudio, { once: true });
+      window.addEventListener('load', tryStartAudio, { once: true });
       document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('touchstart', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
       document.addEventListener('keydown', onFirstGesture, true);
 
       musicToggleBtn.addEventListener('click', function () {
@@ -1035,6 +1097,7 @@
       if (e.key === 'Escape') {
         galleryModal.hidden = true;
         langModal.hidden = true;
+        if (codeModal) codeModal.hidden = true;
       }
     });
   });
