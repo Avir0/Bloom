@@ -46,7 +46,7 @@
       B_outer: 'Tracing every leaf, sepal, and velvet edge in starlight...',
       B_breath: 'Every whisper is in place... hold your breath, Babieeeeee...',
       C: 'Slowly, gently... watch your rose bloom for you...',
-      D: '22,000 Times I Love You'
+      D: 'Love U 3000'
     };
 
     function startTickerAndProgress() {
